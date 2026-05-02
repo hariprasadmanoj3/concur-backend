@@ -77,16 +77,64 @@ def trfs(request):
     ))
 
 @api_view(["GET"])
+def trfs_grouped(request):
+    t = get_token(request.GET.get("user_id"))
+    if not t: return Response({"error": "Not authenticated"}, status=401)
+    return Response(services.get_trfs_grouped(t))
+
+@api_view(["GET"])
+def account_project_list(request):
+    t = get_token(request.GET.get("user_id"))
+    if not t: return Response({"error": "Not authenticated"}, status=401)
+    list_name = request.GET.get("list_name") or "Account & Project"
+    list_id = request.GET.get("list_id")
+    debug = request.GET.get("debug") == "1"
+    start_page = request.GET.get("page")
+    max_pages = request.GET.get("max_pages")
+    start_page = int(start_page) if start_page else 1
+    max_pages = int(max_pages) if max_pages else None
+    return Response(services.get_account_project_list_items(
+        t,
+        list_name=list_name,
+        include_debug=debug,
+        list_id=list_id,
+        start_page=start_page,
+        max_pages=max_pages,
+    ))
+
+@api_view(["GET"])
+def lists_summary(request):
+    t = get_token(request.GET.get("user_id"))
+    if not t: return Response({"error": "Not authenticated"}, status=401)
+    return Response(services.get_lists_summary(t))
+
+@api_view(["GET"])
 def invoices(request, report_id):
     t = get_token(request.GET.get("user_id"))
     if not t: return Response({"error": "Not authenticated"}, status=401)
-    return Response(services.get_invoices(t, report_id))
+    owner = request.GET.get("owner")
+    data = services.get_invoices(t, report_id, owner_login=owner)
+    if request.GET.get("debug") == "1":
+        data["_debug"] = {
+            "report_id": report_id,
+            "owner": owner,
+        }
+    return Response(data)
 
 @api_view(["GET"])
 def receipt_url(request, report_id):
     t = get_token(request.GET.get("user_id"))
     if not t: return Response({"error": "Not authenticated"}, status=401)
     url = services.get_receipt_url(t, report_id)
+    if url:
+        return Response({"url": url})
+    return Response({"error": "No receipt found"}, status=404)
+
+@api_view(["GET"])
+def entry_receipt_url(request, entry_id):
+    t = get_token(request.GET.get("user_id"))
+    if not t: return Response({"error": "Not authenticated"}, status=401)
+    url = services.get_entry_receipt_url(t, entry_id)
     if url:
         return Response({"url": url})
     return Response({"error": "No receipt found"}, status=404)
