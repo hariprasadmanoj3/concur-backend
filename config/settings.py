@@ -91,10 +91,45 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 # CORS
-CORS_ALLOWED_ORIGINS = ["http://localhost:3000"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+]
 
 # Concur settings
 CONCUR_CLIENT_ID     = os.getenv("CONCUR_CLIENT_ID")
 CONCUR_CLIENT_SECRET = os.getenv("CONCUR_CLIENT_SECRET")
 CONCUR_REDIRECT_URI  = os.getenv("CONCUR_REDIRECT_URI")
 CONCUR_BASE_URL      = os.getenv("CONCUR_BASE_URL")
+CONCUR_USE_USER_ALL  = os.getenv("CONCUR_USE_USER_ALL", "false").lower() == "true"
+CONCUR_USE_REQUEST_API = os.getenv("CONCUR_USE_REQUEST_API", "false").lower() == "true"
+CONCUR_REQUEST_BASE_PATH = os.getenv("CONCUR_REQUEST_BASE_PATH", "/travelrequest/v4")
+CONCUR_REQUEST_USE_USER_ID = os.getenv("CONCUR_REQUEST_USE_USER_ID", "true").lower() == "true"
+CONCUR_CLUSTER_LIST_NAME = os.getenv("CONCUR_CLUSTER_LIST_NAME", "")
+CONCUR_CLUSTER_LIST_ID = os.getenv("CONCUR_CLUSTER_LIST_ID", "")
+CONCUR_COST_OBJECT_LIST_NAME = os.getenv("CONCUR_COST_OBJECT_LIST_NAME", "*UST Cost Object")
+CONCUR_COST_OBJECT_LIST_ID = os.getenv("CONCUR_COST_OBJECT_LIST_ID", "")
+CONCUR_LIST_PAGE_SIZE = int(os.getenv("CONCUR_LIST_PAGE_SIZE", "500"))
+
+# Report-level mapping (dot paths) for cascade dropdowns
+CONCUR_REPORT_CLUSTER_FIELD = os.getenv("CONCUR_REPORT_CLUSTER_FIELD", "Custom2.Value")
+CONCUR_REPORT_ACCOUNT_FIELD = os.getenv("CONCUR_REPORT_ACCOUNT_FIELD", "OrgUnit1.Value")
+CONCUR_REPORT_PROJECT_FIELD = os.getenv("CONCUR_REPORT_PROJECT_FIELD", "OrgUnit2.Value")
+CONCUR_REPORT_EMPLOYEE_FIELD = os.getenv("CONCUR_REPORT_EMPLOYEE_FIELD", "OwnerLoginID")
+CONCUR_REPORT_TRF_FIELD = os.getenv("CONCUR_REPORT_TRF_FIELD", "ReportNumber")
+
+# Request-level mapping (supports dot paths or custom_label:Field Name)
+CONCUR_REQUEST_CLUSTER_FIELD = os.getenv("CONCUR_REQUEST_CLUSTER_FIELD", "")
+CONCUR_REQUEST_ACCOUNT_FIELD = os.getenv("CONCUR_REQUEST_ACCOUNT_FIELD", "")
+CONCUR_REQUEST_PROJECT_FIELD = os.getenv("CONCUR_REQUEST_PROJECT_FIELD", "")
+CONCUR_REQUEST_EMPLOYEE_FIELD = os.getenv("CONCUR_REQUEST_EMPLOYEE_FIELD", "")
+CONCUR_REQUEST_TRF_FIELD = os.getenv("CONCUR_REQUEST_TRF_FIELD", "requestId")
+
+# Entry-level mapping (dot paths) for cascade dropdowns
+CONCUR_ENTRY_CLUSTER_FIELD = os.getenv("CONCUR_ENTRY_CLUSTER_FIELD", "OrgUnit1.Value")
+CONCUR_ENTRY_ACCOUNT_FIELD = os.getenv("CONCUR_ENTRY_ACCOUNT_FIELD", "OrgUnit1")
+CONCUR_ENTRY_PROJECT_FIELD = os.getenv("CONCUR_ENTRY_PROJECT_FIELD", "OrgUnit2")
+CONCUR_ENTRY_EMPLOYEE_FIELD = os.getenv("CONCUR_ENTRY_EMPLOYEE_FIELD", "Custom29.Value")
+CONCUR_ENTRY_TRF_FIELD = os.getenv("CONCUR_ENTRY_TRF_FIELD", "Custom15.Value")
